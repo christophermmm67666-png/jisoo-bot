@@ -1,0 +1,64 @@
+{
+  "eightBall": [
+    "Sí, sin duda.",
+    "Todo apunta a que sí.",
+    "Es muy probable.",
+    "Sí, pero depende de ti.",
+    "Pregunta de nuevo más tarde.",
+    "Mejor no te digo ahora.",
+    "No estoy seguro, vuelve a intentar.",
+    "No cuentes con ello.",
+    "Mi respuesta es no.",
+    "Lo dudo bastante.",
+    "Definitivamente no.",
+    "Las señales son buenas."
+  ],
+  "truths": [
+    "¿Cuál ha sido la mentira más grande que has dicho?",
+    "¿Quién fue tu primer crush?",
+    "¿Qué es lo más raro que tienes guardado en tu galería?",
+    "¿Alguna vez le has revisado el celular a alguien?",
+    "¿Qué app no podrías desinstalar jamás?",
+    "¿Te has arrepentido de mandar un mensaje y no pudiste borrarlo a tiempo?",
+    "¿Cuál es tu gusto culposo musical?",
+    "¿A quién de este grupo le pedirías un consejo serio?",
+    "¿Qué es lo más loco que has hecho por aburrimiento?",
+    "¿Has fingido dormir para evitar responder a alguien?"
+  ],
+  "dares": [
+    "Manda un audio cantando 5 segundos de tu canción favorita.",
+    "Cambia tu foto o estado de WhatsApp por algo gracioso durante 10 minutos.",
+    "Escribe una frase motivadora usando solo emojis.",
+    "Di 3 cosas buenas de la última persona que habló en el chat.",
+    "Manda el tercer sticker más usado de tu WhatsApp.",
+    "Escribe tu próximo mensaje con los ojos cerrados.",
+    "Envía una foto de lo que tienes enfrente ahora mismo (sin personas).",
+    "Recomienda una película, anime o canción que todos deberían ver/oír."
+  ],
+  "workJobs": [
+    "programaste un bot en Termux",
+    "ganaste un torneo de videojuegos",
+    "vendiste stickers personalizados",
+    "editaste videos para TikTok",
+    "hiciste diseño de logos",
+    "fuiste moderador de un servidor",
+    "reparaste un celular",
+    "vendiste tenis de colección",
+    "fuiste DJ en una fiesta",
+    "ayudaste a configurar un servidor"
+  ],
+  "hangmanWords": [
+    { "word": "JAVASCRIPT", "hint": "Lenguaje de programación web" },
+    { "word": "TERMUX", "hint": "Terminal de Linux en Android" },
+    { "word": "WHATSAPP", "hint": "App de mensajería" },
+    { "word": "BLACKPINK", "hint": "Grupo famoso de K-pop" },
+    { "word": "CASINO", "hint": "Lugar de apuestas y ruleta" },
+    { "word": "MEXICO", "hint": "País de Latinoamérica" },
+    { "word": "GALAXIA", "hint": "Conjunto de estrellas" },
+    { "word": "GUITARRA", "hint": "Instrumento musical de cuerdas" },
+    { "word": "ASTRONAUTA", "hint": "Viaja al espacio" },
+    { "word": "NINJA", "hint": "Guerrero sigiloso de Japón" },
+    { "word": "PIZZA", "hint": "Comida italiana popular" },
+    { "word": "DIAMANTE", "hint": "Piedra preciosa muy dura" }
+  ]
+}

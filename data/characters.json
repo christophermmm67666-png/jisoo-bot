@@ -1,0 +1,382 @@
+[
+  {
+    "name": "Jisoo (BLACKPINK)",
+    "hint": "Cantante y actriz surcoreana, integrante mayor de BLACKPINK.",
+    "traits": {
+      "real": 1, "male": 0, "female": 1, "anime": 0, "game": 0, "movie_tv": 1, "music": 1, "kpop": 1,
+      "sport": 0, "superhero": 0, "cartoon": 0, "powers": 0, "human": 1, "weapon": 0, "mask": 0,
+      "villain": 0, "asian": 1, "young": 1, "black_hair": 1, "blonde": 0, "red_outfit": 0,
+      "flying": 0, "rich": 1, "mexican_latam": 0, "cute_mascot": 0
+    }
+  },
+  {
+    "name": "Jennie (BLACKPINK)",
+    "hint": "Rapera y cantante surcoreana de BLACKPINK, conocida por 'SOLO'.",
+    "traits": {
+      "real": 1, "male": 0, "female": 1, "anime": 0, "game": 0, "movie_tv": 0, "music": 1, "kpop": 1,
+      "sport": 0, "superhero": 0, "cartoon": 0, "powers": 0, "human": 1, "weapon": 0, "mask": 0,
+      "villain": 0, "asian": 1, "young": 1, "black_hair": 1, "blonde": 0, "red_outfit": 0.5,
+      "flying": 0, "rich": 1, "mexican_latam": 0, "cute_mascot": 0
+    }
+  },
+  {
+    "name": "Jungkook (BTS)",
+    "hint": "Cantante surcoreano conocido como el Golden Maknae de BTS.",
+    "traits": {
+      "real": 1, "male": 1, "female": 0, "anime": 0, "game": 0, "movie_tv": 0, "music": 1, "kpop": 1,
+      "sport": 0, "superhero": 0, "cartoon": 0, "powers": 0, "human": 1, "weapon": 0, "mask": 0,
+      "villain": 0, "asian": 1, "young": 1, "black_hair": 1, "blonde": 0, "red_outfit": 0,
+      "flying": 0, "rich": 1, "mexican_latam": 0, "cute_mascot": 0
+    }
+  },
+  {
+    "name": "Goku",
+    "hint": "Saiyajin que siempre busca rivales más fuertes y ama comer.",
+    "traits": {
+      "real": 0, "male": 1, "female": 0, "anime": 1, "game": 0.5, "movie_tv": 0, "music": 0, "kpop": 0,
+      "sport": 0, "superhero": 0, "cartoon": 0, "powers": 1, "human": 0, "weapon": 0, "mask": 0,
+      "villain": 0, "asian": 1, "young": 0.5, "black_hair": 1, "blonde": 0.5, "red_outfit": 1,
+      "flying": 1, "rich": 0, "mexican_latam": 0, "cute_mascot": 0
+    }
+  },
+  {
+    "name": "Vegeta",
+    "hint": "Príncipe de los saiyajin, orgulloso y rival eterno de Goku.",
+    "traits": {
+      "real": 0, "male": 1, "female": 0, "anime": 1, "game": 0, "movie_tv": 0, "music": 0, "kpop": 0,
+      "sport": 0, "superhero": 0, "cartoon": 0, "powers": 1, "human": 0, "weapon": 0, "mask": 0,
+      "villain": 0.5, "asian": 1, "young": 0, "black_hair": 1, "blonde": 0.5, "red_outfit": 0,
+      "flying": 1, "rich": 1, "mexican_latam": 0, "cute_mascot": 0
+    }
+  },
+  {
+    "name": "Naruto Uzumaki",
+    "hint": "Ninja de Konoha que sueña con ser Hokage.",
+    "traits": {
+      "real": 0, "male": 1, "female": 0, "anime": 1, "game": 0, "movie_tv": 0, "music": 0, "kpop": 0,
+      "sport": 0, "superhero": 0, "cartoon": 0, "powers": 1, "human": 1, "weapon": 0.5, "mask": 0,
+      "villain": 0, "asian": 1, "young": 1, "black_hair": 0, "blonde": 1, "red_outfit": 1,
+      "flying": 0, "rich": 0, "mexican_latam": 0, "cute_mascot": 0
+    }
+  },
+  {
+    "name": "Monkey D. Luffy",
+    "hint": "Pirata con sombrero de paja que quiere encontrar el One Piece.",
+    "traits": {
+      "real": 0, "male": 1, "female": 0, "anime": 1, "game": 0, "movie_tv": 0, "music": 0, "kpop": 0,
+      "sport": 0, "superhero": 0, "cartoon": 0, "powers": 1, "human": 1, "weapon": 0, "mask": 0,
+      "villain": 0, "asian": 0, "young": 1, "black_hair": 1, "blonde": 0, "red_outfit": 1,
+      "flying": 0, "rich": 0, "mexican_latam": 0, "cute_mascot": 0
+    }
+  },
+  {
+    "name": "Satoru Gojo",
+    "hint": "El hechicero más fuerte de Jujutsu Kaisen, con los ojos vendados.",
+    "traits": {
+      "real": 0, "male": 1, "female": 0, "anime": 1, "game": 0, "movie_tv": 0, "music": 0, "kpop": 0,
+      "sport": 0, "superhero": 0, "cartoon": 0, "powers": 1, "human": 1, "weapon": 0, "mask": 1,
+      "villain": 0, "asian": 1, "young": 0.5, "black_hair": 0, "blonde": 0, "red_outfit": 0,
+      "flying": 1, "rich": 1, "mexican_latam": 0, "cute_mascot": 0
+    }
+  },
+  {
+    "name": "Tanjiro Kamado",
+    "hint": "Cazador de demonios con aretes hanafuda y haori a cuadros.",
+    "traits": {
+      "real": 0, "male": 1, "female": 0, "anime": 1, "game": 0, "movie_tv": 0, "music": 0, "kpop": 0,
+      "sport": 0, "superhero": 0, "cartoon": 0, "powers": 1, "human": 1, "weapon": 1, "mask": 0,
+      "villain": 0, "asian": 1, "young": 1, "black_hair": 1, "blonde": 0, "red_outfit": 0.5,
+      "flying": 0, "rich": 0, "mexican_latam": 0, "cute_mascot": 0
+    }
+  },
+  {
+    "name": "Nezuko Kamado",
+    "hint": "Hermana de Tanjiro convertida en demonio, lleva un bambú en la boca.",
+    "traits": {
+      "real": 0, "male": 0, "female": 1, "anime": 1, "game": 0, "movie_tv": 0, "music": 0, "kpop": 0,
+      "sport": 0, "superhero": 0, "cartoon": 0, "powers": 1, "human": 0, "weapon": 0, "mask": 0.5,
+      "villain": 0, "asian": 1, "young": 1, "black_hair": 1, "blonde": 0, "red_outfit": 0.5,
+      "flying": 0, "rich": 0, "mexican_latam": 0, "cute_mascot": 0.5
+    }
+  },
+  {
+    "name": "Eren Yeager",
+    "hint": "Protagonista de Attack on Titan capaz de transformarse en titán.",
+    "traits": {
+      "real": 0, "male": 1, "female": 0, "anime": 1, "game": 0, "movie_tv": 0, "music": 0, "kpop": 0,
+      "sport": 0, "superhero": 0, "cartoon": 0, "powers": 1, "human": 1, "weapon": 1, "mask": 0,
+      "villain": 1, "asian": 0, "young": 1, "black_hair": 1, "blonde": 0, "red_outfit": 0,
+      "flying": 0, "rich": 0, "mexican_latam": 0, "cute_mascot": 0
+    }
+  },
+  {
+    "name": "Pikachu",
+    "hint": "Pokémon eléctrico amarillo muy famoso.",
+    "traits": {
+      "real": 0, "male": 0.5, "female": 0, "anime": 1, "game": 1, "movie_tv": 0, "music": 0, "kpop": 0,
+      "sport": 0, "superhero": 0, "cartoon": 0, "powers": 1, "human": 0, "weapon": 0, "mask": 0,
+      "villain": 0, "asian": 1, "young": 1, "black_hair": 0, "blonde": 1, "red_outfit": 0,
+      "flying": 0, "rich": 0, "mexican_latam": 0, "cute_mascot": 1
+    }
+  },
+  {
+    "name": "Mario Bros",
+    "hint": "Plomero con bigote y gorra roja de Nintendo.",
+    "traits": {
+      "real": 0, "male": 1, "female": 0, "anime": 0, "game": 1, "movie_tv": 0, "music": 0, "kpop": 0,
+      "sport": 0, "superhero": 0, "cartoon": 0, "powers": 0.5, "human": 1, "weapon": 0, "mask": 0,
+      "villain": 0, "asian": 0, "young": 0, "black_hair": 1, "blonde": 0, "red_outfit": 1,
+      "flying": 0, "rich": 0, "mexican_latam": 0, "cute_mascot": 0
+    }
+  },
+  {
+    "name": "Sonic",
+    "hint": "Erizo azul supersónico que recoge anillos dorados.",
+    "traits": {
+      "real": 0, "male": 1, "female": 0, "anime": 0, "game": 1, "movie_tv": 0.5, "music": 0, "kpop": 0,
+      "sport": 0, "superhero": 0, "cartoon": 0.5, "powers": 1, "human": 0, "weapon": 0, "mask": 0,
+      "villain": 0, "asian": 0, "young": 1, "black_hair": 0, "blonde": 0, "red_outfit": 0.5,
+      "flying": 0, "rich": 0, "mexican_latam": 0, "cute_mascot": 1
+    }
+  },
+  {
+    "name": "Steve (Minecraft)",
+    "hint": "Personaje cuadrado que pica bloques y sobrevive a creepers.",
+    "traits": {
+      "real": 0, "male": 1, "female": 0, "anime": 0, "game": 1, "movie_tv": 0, "music": 0, "kpop": 0,
+      "sport": 0, "superhero": 0, "cartoon": 0, "powers": 0, "human": 1, "weapon": 1, "mask": 0,
+      "villain": 0, "asian": 0, "young": 0.5, "black_hair": 1, "blonde": 0, "red_outfit": 0,
+      "flying": 0, "rich": 0, "mexican_latam": 0, "cute_mascot": 0
+    }
+  },
+  {
+    "name": "Kratos",
+    "hint": "El Fantasma de Esparta, protagonista de God of War.",
+    "traits": {
+      "real": 0, "male": 1, "female": 0, "anime": 0, "game": 1, "movie_tv": 0, "music": 0, "kpop": 0,
+      "sport": 0, "superhero": 0, "cartoon": 0, "powers": 1, "human": 0, "weapon": 1, "mask": 0,
+      "villain": 0.5, "asian": 0, "young": 0, "black_hair": 0, "blonde": 0, "red_outfit": 1,
+      "flying": 0, "rich": 0, "mexican_latam": 0, "cute_mascot": 0
+    }
+  },
+  {
+    "name": "Master Chief",
+    "hint": "Soldado Spartan con armadura verde y casco en Halo.",
+    "traits": {
+      "real": 0, "male": 1, "female": 0, "anime": 0, "game": 1, "movie_tv": 0, "music": 0, "kpop": 0,
+      "sport": 0, "superhero": 0, "cartoon": 0, "powers": 0.5, "human": 1, "weapon": 1, "mask": 1,
+      "villain": 0, "asian": 0, "young": 0, "black_hair": 0, "blonde": 0, "red_outfit": 0,
+      "flying": 0, "rich": 0, "mexican_latam": 0, "cute_mascot": 0
+    }
+  },
+  {
+    "name": "Link (Zelda)",
+    "hint": "Héroe de Hyrule que porta la Espada Maestra.",
+    "traits": {
+      "real": 0, "male": 1, "female": 0, "anime": 0, "game": 1, "movie_tv": 0, "music": 0, "kpop": 0,
+      "sport": 0, "superhero": 0, "cartoon": 0, "powers": 0.5, "human": 0.5, "weapon": 1, "mask": 0,
+      "villain": 0, "asian": 0, "young": 1, "black_hair": 0, "blonde": 1, "red_outfit": 0,
+      "flying": 0, "rich": 0, "mexican_latam": 0, "cute_mascot": 0
+    }
+  },
+  {
+    "name": "Spider-Man",
+    "hint": "Héroe arácnido de Nueva York que lanza telarañas.",
+    "traits": {
+      "real": 0, "male": 1, "female": 0, "anime": 0, "game": 0.5, "movie_tv": 1, "music": 0, "kpop": 0,
+      "sport": 0, "superhero": 1, "cartoon": 0.5, "powers": 1, "human": 1, "weapon": 0, "mask": 1,
+      "villain": 0, "asian": 0, "young": 1, "black_hair": 1, "blonde": 0, "red_outfit": 1,
+      "flying": 0, "rich": 0, "mexican_latam": 0, "cute_mascot": 0
+    }
+  },
+  {
+    "name": "Batman",
+    "hint": "El Caballero de la Noche de Ciudad Gótica.",
+    "traits": {
+      "real": 0, "male": 1, "female": 0, "anime": 0, "game": 0.5, "movie_tv": 1, "music": 0, "kpop": 0,
+      "sport": 0, "superhero": 1, "cartoon": 0.5, "powers": 0, "human": 1, "weapon": 1, "mask": 1,
+      "villain": 0, "asian": 0, "young": 0, "black_hair": 1, "blonde": 0, "red_outfit": 0,
+      "flying": 0, "rich": 1, "mexican_latam": 0, "cute_mascot": 0
+    }
+  },
+  {
+    "name": "Iron Man",
+    "hint": "Tony Stark, genio millonario con armadura tecnológica.",
+    "traits": {
+      "real": 0, "male": 1, "female": 0, "anime": 0, "game": 0, "movie_tv": 1, "music": 0, "kpop": 0,
+      "sport": 0, "superhero": 1, "cartoon": 0, "powers": 0, "human": 1, "weapon": 1, "mask": 1,
+      "villain": 0, "asian": 0, "young": 0, "black_hair": 1, "blonde": 0, "red_outfit": 1,
+      "flying": 1, "rich": 1, "mexican_latam": 0, "cute_mascot": 0
+    }
+  },
+  {
+    "name": "Superman",
+    "hint": "Héroe de Kriptón con capa roja y visión de calor.",
+    "traits": {
+      "real": 0, "male": 1, "female": 0, "anime": 0, "game": 0, "movie_tv": 1, "music": 0, "kpop": 0,
+      "sport": 0, "superhero": 1, "cartoon": 0, "powers": 1, "human": 0, "weapon": 0, "mask": 0,
+      "villain": 0, "asian": 0, "young": 0, "black_hair": 1, "blonde": 0, "red_outfit": 1,
+      "flying": 1, "rich": 0, "mexican_latam": 0, "cute_mascot": 0
+    }
+  },
+  {
+    "name": "Deadpool",
+    "hint": "Mercenario bocazas con traje rojo que rompe la cuarta pared.",
+    "traits": {
+      "real": 0, "male": 1, "female": 0, "anime": 0, "game": 0, "movie_tv": 1, "music": 0, "kpop": 0,
+      "sport": 0, "superhero": 1, "cartoon": 0, "powers": 1, "human": 1, "weapon": 1, "mask": 1,
+      "villain": 1, "asian": 0, "young": 0, "black_hair": 0, "blonde": 0, "red_outfit": 1,
+      "flying": 0, "rich": 0, "mexican_latam": 0, "cute_mascot": 0
+    }
+  },
+  {
+    "name": "Joker",
+    "hint": "El archienemigo payaso de Batman.",
+    "traits": {
+      "real": 0, "male": 1, "female": 0, "anime": 0, "game": 0, "movie_tv": 1, "music": 0, "kpop": 0,
+      "sport": 0, "superhero": 1, "cartoon": 0, "powers": 0, "human": 1, "weapon": 1, "mask": 0.5,
+      "villain": 1, "asian": 0, "young": 0, "black_hair": 0, "blonde": 0, "red_outfit": 0.5,
+      "flying": 0, "rich": 0, "mexican_latam": 0, "cute_mascot": 0
+    }
+  },
+  {
+    "name": "Harley Quinn",
+    "hint": "Antihéroe de DC famosa por su bate y estilo loco.",
+    "traits": {
+      "real": 0, "male": 0, "female": 1, "anime": 0, "game": 0.5, "movie_tv": 1, "music": 0, "kpop": 0,
+      "sport": 0, "superhero": 1, "cartoon": 0.5, "powers": 0, "human": 1, "weapon": 1, "mask": 0,
+      "villain": 1, "asian": 0, "young": 0.5, "black_hair": 0, "blonde": 1, "red_outfit": 1,
+      "flying": 0, "rich": 0, "mexican_latam": 0, "cute_mascot": 0
+    }
+  },
+  {
+    "name": "Darth Vader",
+    "hint": "Lord Sith con casco negro y sable láser rojo de Star Wars.",
+    "traits": {
+      "real": 0, "male": 1, "female": 0, "anime": 0, "game": 0, "movie_tv": 1, "music": 0, "kpop": 0,
+      "sport": 0, "superhero": 0, "cartoon": 0, "powers": 1, "human": 1, "weapon": 1, "mask": 1,
+      "villain": 1, "asian": 0, "young": 0, "black_hair": 0, "blonde": 0, "red_outfit": 0,
+      "flying": 0, "rich": 1, "mexican_latam": 0, "cute_mascot": 0
+    }
+  },
+  {
+    "name": "Lionel Messi",
+    "hint": "Futbolista argentino campeón del mundo, leyenda del Barça y la Albiceleste.",
+    "traits": {
+      "real": 1, "male": 1, "female": 0, "anime": 0, "game": 0, "movie_tv": 0, "music": 0, "kpop": 0,
+      "sport": 1, "superhero": 0, "cartoon": 0, "powers": 0, "human": 1, "weapon": 0, "mask": 0,
+      "villain": 0, "asian": 0, "young": 0, "black_hair": 1, "blonde": 0, "red_outfit": 0,
+      "flying": 0, "rich": 1, "mexican_latam": 1, "cute_mascot": 0
+    }
+  },
+  {
+    "name": "Cristiano Ronaldo",
+    "hint": "Futbolista portugués famoso por su 'SIUUU' y sus récords de goles.",
+    "traits": {
+      "real": 1, "male": 1, "female": 0, "anime": 0, "game": 0, "movie_tv": 0, "music": 0, "kpop": 0,
+      "sport": 1, "superhero": 0, "cartoon": 0, "powers": 0, "human": 1, "weapon": 0, "mask": 0,
+      "villain": 0, "asian": 0, "young": 0, "black_hair": 1, "blonde": 0, "red_outfit": 0.5,
+      "flying": 0, "rich": 1, "mexican_latam": 0, "cute_mascot": 0
+    }
+  },
+  {
+    "name": "Peso Pluma",
+    "hint": "Cantante mexicano de corridos tumbados.",
+    "traits": {
+      "real": 1, "male": 1, "female": 0, "anime": 0, "game": 0, "movie_tv": 0, "music": 1, "kpop": 0,
+      "sport": 0, "superhero": 0, "cartoon": 0, "powers": 0, "human": 1, "weapon": 0, "mask": 0,
+      "villain": 0, "asian": 0, "young": 1, "black_hair": 1, "blonde": 0, "red_outfit": 0,
+      "flying": 0, "rich": 1, "mexican_latam": 1, "cute_mascot": 0
+    }
+  },
+  {
+    "name": "Bad Bunny",
+    "hint": "Cantante puertorriqueño de reguetón y trap latino.",
+    "traits": {
+      "real": 1, "male": 1, "female": 0, "anime": 0, "game": 0, "movie_tv": 0.5, "music": 1, "kpop": 0,
+      "sport": 0, "superhero": 0, "cartoon": 0, "powers": 0, "human": 1, "weapon": 0, "mask": 0,
+      "villain": 0, "asian": 0, "young": 0.5, "black_hair": 1, "blonde": 0, "red_outfit": 0,
+      "flying": 0, "rich": 1, "mexican_latam": 1, "cute_mascot": 0
+    }
+  },
+  {
+    "name": "El Chavo del 8",
+    "hint": "Niño mexicano que vive en una vecindad y se esconde en un barril.",
+    "traits": {
+      "real": 0, "male": 1, "female": 0, "anime": 0, "game": 0, "movie_tv": 1, "music": 0, "kpop": 0,
+      "sport": 0, "superhero": 0, "cartoon": 0.5, "powers": 0, "human": 1, "weapon": 0, "mask": 0,
+      "villain": 0, "asian": 0, "young": 1, "black_hair": 1, "blonde": 0, "red_outfit": 0,
+      "flying": 0, "rich": 0, "mexican_latam": 1, "cute_mascot": 0
+    }
+  },
+  {
+    "name": "Bob Esponja",
+    "hint": "Esponja amarilla que cocina cangreburgers en Fondo de Bikini.",
+    "traits": {
+      "real": 0, "male": 1, "female": 0, "anime": 0, "game": 0, "movie_tv": 1, "music": 0, "kpop": 0,
+      "sport": 0, "superhero": 0, "cartoon": 1, "powers": 0, "human": 0, "weapon": 0, "mask": 0,
+      "villain": 0, "asian": 0, "young": 1, "black_hair": 0, "blonde": 1, "red_outfit": 0,
+      "flying": 0, "rich": 0, "mexican_latam": 0, "cute_mascot": 1
+    }
+  },
+  {
+    "name": "Homero Simpson",
+    "hint": "Padre de familia amarillo que ama las donas y la cerveza Duff.",
+    "traits": {
+      "real": 0, "male": 1, "female": 0, "anime": 0, "game": 0, "movie_tv": 1, "music": 0, "kpop": 0,
+      "sport": 0, "superhero": 0, "cartoon": 1, "powers": 0, "human": 1, "weapon": 0, "mask": 0,
+      "villain": 0, "asian": 0, "young": 0, "black_hair": 0, "blonde": 0, "red_outfit": 0,
+      "flying": 0, "rich": 0, "mexican_latam": 0, "cute_mascot": 0
+    }
+  },
+  {
+    "name": "Shrek",
+    "hint": "Ogro verde que solo quiere que salgan de su pantano.",
+    "traits": {
+      "real": 0, "male": 1, "female": 0, "anime": 0, "game": 0, "movie_tv": 1, "music": 0, "kpop": 0,
+      "sport": 0, "superhero": 0, "cartoon": 1, "powers": 0, "human": 0, "weapon": 0, "mask": 0,
+      "villain": 0, "asian": 0, "young": 0, "black_hair": 0, "blonde": 0, "red_outfit": 0,
+      "flying": 0, "rich": 0, "mexican_latam": 0, "cute_mascot": 0
+    }
+  },
+  {
+    "name": "Merlina Addams (Wednesday)",
+    "hint": "Hija de la familia Addams con trenzas negras y humor oscuro.",
+    "traits": {
+      "real": 0, "male": 0, "female": 1, "anime": 0, "game": 0, "movie_tv": 1, "music": 0, "kpop": 0,
+      "sport": 0, "superhero": 0, "cartoon": 0.5, "powers": 0.5, "human": 1, "weapon": 0, "mask": 0,
+      "villain": 0.5, "asian": 0, "young": 1, "black_hair": 1, "blonde": 0, "red_outfit": 0,
+      "flying": 0, "rich": 1, "mexican_latam": 0, "cute_mascot": 0
+    }
+  },
+  {
+    "name": "Harry Potter",
+    "hint": "El niño que vivió, mago con cicatriz de rayo.",
+    "traits": {
+      "real": 0, "male": 1, "female": 0, "anime": 0, "game": 0, "movie_tv": 1, "music": 0, "kpop": 0,
+      "sport": 0, "superhero": 0, "cartoon": 0, "powers": 1, "human": 1, "weapon": 1, "mask": 0,
+      "villain": 0, "asian": 0, "young": 1, "black_hair": 1, "blonde": 0, "red_outfit": 0.5,
+      "flying": 1, "rich": 0.5, "mexican_latam": 0, "cute_mascot": 0
+    }
+  },
+  {
+    "name": "Walter White (Heisenberg)",
+    "hint": "Profesor de química en Breaking Bad que construye un imperio.",
+    "traits": {
+      "real": 0, "male": 1, "female": 0, "anime": 0, "game": 0, "movie_tv": 1, "music": 0, "kpop": 0,
+      "sport": 0, "superhero": 0, "cartoon": 0, "powers": 0, "human": 1, "weapon": 0.5, "mask": 0,
+      "villain": 1, "asian": 0, "young": 0, "black_hair": 0, "blonde": 0, "red_outfit": 0,
+      "flying": 0, "rich": 1, "mexican_latam": 0, "cute_mascot": 0
+    }
+  },
+  {
+    "name": "Hello Kitty",
+    "hint": "Icono japonés de Sanrio con un moño rojo.",
+    "traits": {
+      "real": 0, "male": 0, "female": 1, "anime": 0.5, "game": 0, "movie_tv": 0, "music": 0, "kpop": 0,
+      "sport": 0, "superhero": 0, "cartoon": 1, "powers": 0, "human": 0, "weapon": 0, "mask": 0,
+      "villain": 0, "asian": 1, "young": 1, "black_hair": 0, "blonde": 0, "red_outfit": 1,
+      "flying": 0, "rich": 0, "mexican_latam": 0, "cute_mascot": 1
+    }
+  }
+]
