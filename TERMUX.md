@@ -51,7 +51,7 @@ Para guardar en `nano`: presiona `Ctrl + O`, luego `Enter`, luego `Ctrl + X`.
    ```env
    AI_PROVIDER=gemini
    AI_API_KEY=tu_clave_aqui
-   AI_MODEL=gemini-2.5-flash
+   AI_MODEL=gemini-3.8-flash
    ```
 *(Si prefieres Groq, OpenRouter u OpenAI, cambia `AI_PROVIDER=openai`, `AI_BASE_URL` y `AI_MODEL` según los comentarios dentro de `.env`.)*
 

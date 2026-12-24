@@ -65,10 +65,10 @@ const config = {
   ai: {
     provider: process.env.AI_PROVIDER || 'gemini',
     apiKey: process.env.AI_API_KEY || '',
-    // Para Gemini: 'gemini-2.5-flash' o 'gemini-2.0-flash'
+    // Para Gemini: 'gemini-3.8-flash' (recomendado) o 'gemini-3.5-flash-lite' (más rápido)
     // Para Groq (openai): 'llama-3.3-70b-versatile'
     // Para OpenAI: 'gpt-4o-mini'
-    model: process.env.AI_MODEL || 'gemini-2.5-flash',
+    model: process.env.AI_MODEL || 'gemini-3.8-flash',
     // Solo si usas provider: 'openai' con otro servicio (ej. Groq: https://api.groq.com/openai/v1)
     baseUrl: process.env.AI_BASE_URL || 'https://api.openai.com/v1',
     maxHistory: 8,             // Mensajes que recuerda por chat/usuario

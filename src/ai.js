@@ -68,42 +68,65 @@ export async function askAI(sessionKey, prompt) {
 }
 
 async function callGemini(apiKey, history) {
-  const model = config.ai.model || 'gemini-2.5-flash';
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+  const configured = (config.ai.model || 'gemini-3.8-flash').trim();
+  const candidates = [configured, 'gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-3.6-flash'].filter(
+    (m, i, arr) => m && arr.indexOf(m) === i
+  );
 
   const contents = history.map((item) => ({
     role: item.role === 'assistant' ? 'model' : 'user',
     parts: [{ text: item.text }]
   }));
 
-  const res = await fetch(url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      systemInstruction: {
-        parts: [{ text: config.ai.systemPrompt }]
-      },
-      contents,
-      generationConfig: {
-        temperature: config.ai.temperature ?? 0.7,
-        maxOutputTokens: 700
-      }
-    }),
-    signal: AbortSignal.timeout(30000)
-  });
+  let lastError = null;
+  for (const model of candidates) {
+    const isGemini3OrNewer = /^gemini-(3|4)/i.test(model);
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
 
-  if (!res.ok) {
-    const errText = await res.text().catch(() => '');
-    throw new Error(`Gemini HTTP ${res.status}: ${errText.slice(0, 180)}`);
+    const generationConfig = {
+      maxOutputTokens: 1024
+    };
+    if (isGemini3OrNewer) {
+      generationConfig.thinkingConfig = { thinkingLevel: 'low' };
+    } else {
+      generationConfig.temperature = config.ai.temperature ?? 0.7;
+    }
+
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-goog-api-key': apiKey
+      },
+      body: JSON.stringify({
+        systemInstruction: {
+          parts: [{ text: config.ai.systemPrompt }]
+        },
+        contents,
+        generationConfig
+      }),
+      signal: AbortSignal.timeout(30000)
+    });
+
+    if (!res.ok) {
+      const errText = await res.text().catch(() => '');
+      lastError = new Error(`Gemini (${model}) HTTP ${res.status}: ${errText.slice(0, 180)}`);
+      // Si el modelo no existe o no está habilitado para proyectos nuevos, probar el siguiente respaldo
+      if (res.status === 404 || (res.status === 403 && /model|not available|restricted/i.test(errText))) {
+        continue;
+      }
+      throw lastError;
+    }
+
+    const data = await res.json();
+    const parts = data?.candidates?.[0]?.content?.parts || [];
+    return parts
+      .filter((p) => !p.thought && p.text)
+      .map((p) => p.text)
+      .join('\n');
   }
 
-  const data = await res.json();
-  return (
-    data?.candidates?.[0]?.content?.parts
-      ?.map((p) => p.text)
-      .filter(Boolean)
-      .join('\n') || ''
-  );
+  throw lastError || new Error('No se pudo conectar con ningún modelo de Gemini.');
 }
 
 async function callOpenAICompatible(apiKey, history) {
