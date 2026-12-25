@@ -55,7 +55,16 @@ class SubbotManager {
       .readdirSync(SUBBOTS_DIR, { withFileTypes: true })
       .filter((d) => d.isDirectory())
       .map((d) => d.name)
-      .filter((name) => fs.existsSync(path.join(SUBBOTS_DIR, name, 'creds.json')));
+      .filter((name) => {
+        const credsPath = path.join(SUBBOTS_DIR, name, 'creds.json');
+        if (!fs.existsSync(credsPath)) return false;
+        try {
+          const creds = JSON.parse(fs.readFileSync(credsPath, 'utf8'));
+          return Boolean(creds?.registered);
+        } catch {
+          return false;
+        }
+      });
   }
 
   async reconnectSaved() {
@@ -71,7 +80,7 @@ class SubbotManager {
     }
   }
 
-  async startSubbot({ id, phoneNumber, method = 'code', notifySock = null, notifyJid = null, quoted = null }) {
+  async startSubbot({ id, phoneNumber, method = 'code', notifySock = null, notifyJid = null, quoted = null, retryCount = 0 }) {
     const cleanId = normalizeId(id || phoneNumber);
     if (!cleanId) {
       throw new Error('ID o número inválido para el sub-bot.');
@@ -233,6 +242,7 @@ class SubbotManager {
         const statusCode = new Boom(lastDisconnect?.error)?.output?.statusCode;
         const loggedOut = statusCode === DisconnectReason.loggedOut;
         const intentionallyStopped = record.status === 'stopped';
+        const isRegistered = Boolean(sock.authState.creds.registered);
 
         if (intentionallyStopped) return;
 
@@ -244,16 +254,35 @@ class SubbotManager {
           if (notifySock && notifyJid) {
             notifySock.sendMessage(notifyJid, { text: `Sub-bot *+${cleanId}* fue desvinculado.` }).catch(() => {});
           }
-        } else {
-          record.status = 'reconnecting';
-          console.log(`[subbot:${cleanId}] Conexión perdida (código ${statusCode}). Reintentando en 4s...`);
-          setTimeout(() => {
-            if (this.sessions.get(cleanId) !== record) return;
-            this.startSubbot({ id: cleanId, method: 'reconnect' }).catch((err) => {
-              console.error(`[subbot:${cleanId}] Error al reconectar:`, err.message);
-            });
-          }, 4000);
+          return;
         }
+
+        const maxRetries = isRegistered ? 5 : 2;
+        if (retryCount >= maxRetries) {
+          record.status = 'failed';
+          this.sessions.delete(cleanId);
+          if (!isRegistered) this.deleteSessionFiles(cleanId);
+          console.log(`[subbot:${cleanId}] Se detuvo tras ${maxRetries} reintentos (código ${statusCode}).`);
+          if (notifySock && notifyJid) {
+            notifySock
+              .sendMessage(
+                notifyJid,
+                { text: `No se pudo vincular el sub-bot *+${cleanId}* (tiempo agotado). Vuelve a intentarlo con *.code <numero>*.` }
+              )
+              .catch(() => {});
+          }
+          return;
+        }
+
+        record.status = 'reconnecting';
+        const nextRetry = retryCount + 1;
+        console.log(`[subbot:${cleanId}] Conexión perdida (código ${statusCode}). Reintento ${nextRetry}/${maxRetries} en 5s...`);
+        setTimeout(() => {
+          if (this.sessions.get(cleanId) !== record) return;
+          this.startSubbot({ id: cleanId, method: 'reconnect', retryCount: nextRetry }).catch((err) => {
+            console.error(`[subbot:${cleanId}] Error al reconectar:`, err.message);
+          });
+        }, 5000);
       }
     });
 

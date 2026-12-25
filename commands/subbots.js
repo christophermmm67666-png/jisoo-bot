@@ -22,8 +22,14 @@ export default [
     category: 'Sub-bots',
     usage: '[número con código de país]',
     description: 'Vincula un sub-bot con código de 8 dígitos (ideal celular)',
-    async execute({ sock, msg, reply, args, senderId, chatId, isOwner, prefix }) {
+    async execute({ sock, msg, reply, args, senderId, senderJid, chatId, isOwner, prefix }) {
       if (!checkSubbotAccess(isOwner, reply)) return;
+      if (!args[0] && String(senderJid || '').endsWith('@lid')) {
+        return reply(
+          `Escribe el número con código de país (sin + ni espacios):\n` +
+            `*${prefix}code 5213312345678*`
+        );
+      }
       const phone = normalizeId(args[0] || senderId);
       if (!phone || phone.length < 8) {
         return reply(`Uso: *${prefix}code 5215512345678* (con código de país, sin +)`);
