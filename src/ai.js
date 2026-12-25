@@ -69,9 +69,13 @@ export async function askAI(sessionKey, prompt) {
 
 async function callGemini(apiKey, history) {
   const configured = (config.ai.model || 'gemini-3.8-flash').trim();
-  const candidates = [configured, 'gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-3.6-flash'].filter(
-    (m, i, arr) => m && arr.indexOf(m) === i
-  );
+  const candidates = [
+    configured,
+    'gemini-3.5-flash-lite',
+    'gemini-3.6-flash',
+    'gemini-3.8-flash',
+    'gemini-3.1-flash-lite'
+  ].filter((m, i, arr) => m && arr.indexOf(m) === i);
 
   const contents = history.map((item) => ({
     role: item.role === 'assistant' ? 'model' : 'user',
@@ -92,38 +96,50 @@ async function callGemini(apiKey, history) {
       generationConfig.temperature = config.ai.temperature ?? 0.7;
     }
 
-    const res = await fetch(url, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-goog-api-key': apiKey
-      },
-      body: JSON.stringify({
-        systemInstruction: {
-          parts: [{ text: config.ai.systemPrompt }]
+    let res;
+    try {
+      res = await fetch(url, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-goog-api-key': apiKey
         },
-        contents,
-        generationConfig
-      }),
-      signal: AbortSignal.timeout(30000)
-    });
+        body: JSON.stringify({
+          systemInstruction: {
+            parts: [{ text: config.ai.systemPrompt }]
+          },
+          contents,
+          generationConfig
+        }),
+        signal: AbortSignal.timeout(15000)
+      });
+    } catch (netErr) {
+      lastError = new Error(`Gemini (${model}) sin respuesta: ${netErr.message}`);
+      continue;
+    }
 
     if (!res.ok) {
       const errText = await res.text().catch(() => '');
       lastError = new Error(`Gemini (${model}) HTTP ${res.status}: ${errText.slice(0, 180)}`);
-      // Si el modelo no existe o no está habilitado para proyectos nuevos, probar el siguiente respaldo
-      if (res.status === 404 || (res.status === 403 && /model|not available|restricted/i.test(errText))) {
-        continue;
-      }
+      // Si el modelo está saturado (503/429/500), no existe (404) o no está disponible (403), probar el siguiente respaldo
+      const shouldFallback =
+        res.status === 503 ||
+        res.status === 500 ||
+        res.status === 429 ||
+        res.status === 404 ||
+        (res.status === 403 && /model|not available|restricted/i.test(errText));
+      if (shouldFallback) continue;
       throw lastError;
     }
 
     const data = await res.json();
     const parts = data?.candidates?.[0]?.content?.parts || [];
-    return parts
+    const text = parts
       .filter((p) => !p.thought && p.text)
       .map((p) => p.text)
       .join('\n');
+    if (text) return text;
+    lastError = new Error(`Gemini (${model}) devolvió respuesta vacía.`);
   }
 
   throw lastError || new Error('No se pudo conectar con ningún modelo de Gemini.');
