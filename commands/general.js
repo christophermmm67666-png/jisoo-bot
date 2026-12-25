@@ -89,6 +89,21 @@ export default [
     }
   },
   {
+    name: 'miid',
+    aliases: ['id', 'whoami', 'soyowner'],
+    category: 'Utilidades',
+    description: 'Muestra tu ID/número detectado y si eres owner',
+    async execute({ reply, senderId, senderJid, rawSenderJid, isOwner }) {
+      return reply(
+        `${cardHeader('TU ID EN WHATSAPP')}\n\n` +
+          `▸ Número/ID: \`${senderId}\`\n` +
+          `▸ JID resuelto: \`${senderJid}\`\n` +
+          `▸ JID original: \`${rawSenderJid || senderJid}\`\n` +
+          `▸ ¿Owner?: *${isOwner ? 'SÍ' : 'NO'}*`
+      );
+    }
+  },
+  {
     name: 'calc',
     aliases: ['calcular', 'math'],
     category: 'Utilidades',

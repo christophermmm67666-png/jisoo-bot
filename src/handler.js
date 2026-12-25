@@ -27,10 +27,44 @@ function getPrefixes() {
   return Array.isArray(p) ? p : [p];
 }
 
-export function isOwner(senderId, msg) {
+async function resolveSenderPhoneJid(sock, msg, senderJid) {
+  if (!senderJid) return '';
+  if (!senderJid.endsWith('@lid')) return senderJid;
+
+  const isGroup = String(msg?.key?.remoteJid || '').endsWith('@g.us');
+  const alt = isGroup ? msg?.key?.participantAlt : msg?.key?.remoteJidAlt;
+  if (alt && !String(alt).endsWith('@lid')) return alt;
+
+  try {
+    const pn = await sock?.signalRepository?.lidMapping?.getPNForLID?.(senderJid);
+    if (pn && !String(pn).endsWith('@lid')) return pn;
+  } catch {
+    // ignorar si el mapeo aún no está en caché
+  }
+  return senderJid;
+}
+
+function getOwnerList() {
+  const configured = Array.isArray(config.ownerNumbers) ? config.ownerNumbers : [config.ownerNumbers];
+  const extra = Array.isArray(store.runtime?.ownerLids) ? store.runtime.ownerLids : [];
+  return [...configured, ...extra].map(normalizeId).filter(Boolean);
+}
+
+export function isOwner(senderIds, msg) {
   if (msg?.key?.fromMe) return true;
-  const clean = normalizeId(senderId);
-  return config.ownerNumbers.map(normalizeId).includes(clean);
+  const list = Array.isArray(senderIds) ? senderIds : [senderIds];
+  const owners = getOwnerList();
+  return list.some((candidate) => {
+    const clean = normalizeId(candidate);
+    if (!clean) return false;
+    if (owners.includes(clean)) return true;
+    // Compara también los últimos 10 dígitos en México/LATAM por diferencia entre 52 y 521
+    if (clean.length >= 10) {
+      const tail = clean.slice(-10);
+      return owners.some((o) => o.length >= 10 && o.slice(-10) === tail);
+    }
+    return false;
+  });
 }
 
 async function getGroupContext(sock, chatId, senderId) {
@@ -223,14 +257,18 @@ export async function handleMessagesUpsert(sock, upsert, meta = { isSubbot: fals
       if (!chatId || chatId === 'status@broadcast' || chatId.endsWith('@newsletter')) continue;
 
       const isGroup = chatId.endsWith('@g.us');
-      const senderJid = msg.key.fromMe ? (sock.user?.id || '') : getSenderJid(msg);
+      const rawSenderJid = msg.key.fromMe ? (sock.user?.id || '') : getSenderJid(msg);
+      const senderJid = msg.key.fromMe
+        ? rawSenderJid
+        : await resolveSenderPhoneJid(sock, msg, rawSenderJid);
       const senderId = normalizeId(senderJid);
-      if (!senderId) continue;
+      const rawSenderId = normalizeId(rawSenderJid);
+      if (!senderId && !rawSenderId) continue;
 
       // Evitar bucles: ignorar mensajes del propio bot excepto si se escribe en selfMode para probar
       if (msg.key.fromMe && !config.selfMode) continue;
 
-      const ownerFlag = isOwner(senderId, msg);
+      const ownerFlag = isOwner([senderId, rawSenderId], msg);
       if (config.selfMode && !ownerFlag) continue;
 
       if (config.readMessages) {
@@ -251,7 +289,7 @@ export async function handleMessagesUpsert(sock, upsert, meta = { isSubbot: fals
             await sock.sendMessage(chatId, { delete: msg.key }).catch(() => {});
             await sock.sendMessage(chatId, {
               text: `Link de invitación eliminado. @${senderId} no envíes enlaces de grupos aquí.`,
-              mentions: [senderJid]
+              mentions: [rawSenderJid || senderJid]
             }).catch(() => {});
             continue;
           }
@@ -267,6 +305,7 @@ export async function handleMessagesUpsert(sock, upsert, meta = { isSubbot: fals
         chatId,
         senderId,
         senderJid,
+        rawSenderJid,
         pushName: msg.pushName || user.name || 'Usuario',
         isGroup,
         isOwner: ownerFlag,
@@ -342,6 +381,7 @@ export async function handleMessagesUpsert(sock, upsert, meta = { isSubbot: fals
         chatId,
         senderId,
         senderJid,
+        rawSenderJid,
         pushName: ctx.pushName,
         isGroup,
         isOwner: ownerFlag,
