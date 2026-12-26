@@ -7,5 +7,6 @@ sessions/subbots/*
 data/users.json
 data/groups.json
 data/runtime.json
+data/tmp/
 data/*.tmp
 *.log

@@ -1,4 +1,4 @@
-import { getInteractiveResponse } from '@whiskeysockets/baileys';
+import { getInteractiveResponse, extractMessageContent } from '@whiskeysockets/baileys';
 import config from '../config.js';
 import { store } from './store.js';
 
@@ -75,7 +75,7 @@ export function extractMessageInput(msg) {
     };
   }
 
-  const m = msg?.message;
+  const m = extractMessageContent(msg?.message);
   if (!m) return { isInteractive: false, buttonId: '', text: '' };
 
   const text =
