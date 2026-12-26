@@ -12,7 +12,7 @@ import {
   Browsers
 } from '@whiskeysockets/baileys';
 import config from '../config.js';
-import { ROOT_DIR, normalizeId } from './store.js';
+import { ROOT_DIR, normalizeId, store } from './store.js';
 
 export const SUBBOTS_DIR = path.join(ROOT_DIR, 'sessions', 'subbots');
 
@@ -68,8 +68,8 @@ class SubbotManager {
   }
 
   async reconnectSaved() {
-    if (!config.subbots.enabled || !config.subbots.autoReconnect) return;
-    const saved = this.getSavedIds().slice(0, config.subbots.maxSubbots);
+    if (!store.areSubbotsEnabled() || !config.subbots.autoReconnect) return;
+    const saved = this.getSavedIds().slice(0, store.getMaxSubbots());
     for (const id of saved) {
       try {
         console.log(`[subbot] Reconectando sub-bot guardado: ${id}`);
@@ -86,8 +86,9 @@ class SubbotManager {
       throw new Error('ID o número inválido para el sub-bot.');
     }
 
-    if (!this.sessions.has(cleanId) && this.countActive() >= config.subbots.maxSubbots) {
-      throw new Error(`Se alcanzó el límite máximo de ${config.subbots.maxSubbots} sub-bots activos.`);
+    const maxAllowed = store.getMaxSubbots();
+    if (!this.sessions.has(cleanId) && this.countActive() >= maxAllowed) {
+      throw new Error(`Se alcanzó el límite máximo de ${maxAllowed} sub-bots activos.`);
     }
 
     // Cerrar socket previo si existía

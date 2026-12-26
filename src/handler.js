@@ -46,8 +46,9 @@ async function resolveSenderPhoneJid(sock, msg, senderJid) {
 
 function getOwnerList() {
   const configured = Array.isArray(config.ownerNumbers) ? config.ownerNumbers : [config.ownerNumbers];
-  const extra = Array.isArray(store.runtime?.ownerLids) ? store.runtime.ownerLids : [];
-  return [...configured, ...extra].map(normalizeId).filter(Boolean);
+  const extraOwners = Array.isArray(store.runtime?.extraOwners) ? store.runtime.extraOwners : [];
+  const extraLids = Array.isArray(store.runtime?.ownerLids) ? store.runtime.ownerLids : [];
+  return [...configured, ...extraOwners, ...extraLids].map(normalizeId).filter(Boolean);
 }
 
 export function isOwner(senderIds, msg) {
@@ -265,11 +266,18 @@ export async function handleMessagesUpsert(sock, upsert, meta = { isSubbot: fals
       const rawSenderId = normalizeId(rawSenderJid);
       if (!senderId && !rawSenderId) continue;
 
+      const selfMode = store.isSelfMode();
       // Evitar bucles: ignorar mensajes del propio bot excepto si se escribe en selfMode para probar
-      if (msg.key.fromMe && !config.selfMode) continue;
+      if (msg.key.fromMe && !selfMode) continue;
 
       const ownerFlag = isOwner([senderId, rawSenderId], msg);
-      if (config.selfMode && !ownerFlag) continue;
+      if (selfMode && !ownerFlag) continue;
+
+      // Ignorar usuarios baneados por el owner (los owners nunca quedan bloqueados)
+      if (!ownerFlag && store.isBanned([senderId, rawSenderId])) continue;
+
+      // Ignorar grupos silenciados para usuarios normales (el owner siempre puede reactivarlo)
+      if (isGroup && !ownerFlag && store.getGroup(chatId).muteBot) continue;
 
       if (config.readMessages) {
         await sock.readMessages([msg.key]).catch(() => {});

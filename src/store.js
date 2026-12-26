@@ -7,9 +7,9 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export const ROOT_DIR = path.resolve(__dirname, '..');
 export const DATA_DIR = path.join(ROOT_DIR, 'data');
 
-const USERS_FILE = path.join(DATA_DIR, 'users.json');
-const GROUPS_FILE = path.join(DATA_DIR, 'groups.json');
-const RUNTIME_FILE = path.join(DATA_DIR, 'runtime.json');
+export const USERS_FILE = path.join(DATA_DIR, 'users.json');
+export const GROUPS_FILE = path.join(DATA_DIR, 'groups.json');
+export const RUNTIME_FILE = path.join(DATA_DIR, 'runtime.json');
 const FUN_FILE = path.join(DATA_DIR, 'fun.json');
 
 function ensureDir(dir) {
@@ -43,8 +43,17 @@ class Store {
       botName: config.botName,
       styledName: config.styledName,
       instagram: config.instagram,
-      aiEnabled: true
+      aiEnabled: true,
+      selfMode: config.selfMode,
+      subbotsEnabled: config.subbots.enabled,
+      maxSubbots: config.subbots.maxSubbots,
+      bannedUsers: [],
+      extraOwners: [],
+      ownerLids: []
     });
+    if (!Array.isArray(this.runtime.bannedUsers)) this.runtime.bannedUsers = [];
+    if (!Array.isArray(this.runtime.extraOwners)) this.runtime.extraOwners = [];
+    if (!Array.isArray(this.runtime.ownerLids)) this.runtime.ownerLids = [];
     this.fun = readJson(FUN_FILE, {
       eightBall: ['Sí.', 'No.', 'Tal vez.'],
       truths: ['¿Cuál es tu canción favorita?'],
@@ -139,6 +148,48 @@ class Store {
 
   getInstagram() {
     return this.runtime.instagram ?? config.instagram;
+  }
+
+  isSelfMode() {
+    return Boolean(this.runtime.selfMode ?? config.selfMode);
+  }
+
+  areSubbotsEnabled() {
+    return Boolean(this.runtime.subbotsEnabled ?? config.subbots.enabled);
+  }
+
+  getMaxSubbots() {
+    const n = Number(this.runtime.maxSubbots ?? config.subbots.maxSubbots);
+    return Number.isFinite(n) && n > 0 ? Math.floor(n) : config.subbots.maxSubbots;
+  }
+
+  isBanned(ids) {
+    const banned = Array.isArray(this.runtime.bannedUsers) ? this.runtime.bannedUsers.map(normalizeId) : [];
+    const list = Array.isArray(ids) ? ids : [ids];
+    return list.some((id) => {
+      const clean = normalizeId(id);
+      if (!clean) return false;
+      if (banned.includes(clean)) return true;
+      if (clean.length >= 10) {
+        const tail = clean.slice(-10);
+        return banned.some((b) => b.length >= 10 && b.slice(-10) === tail);
+      }
+      return false;
+    });
+  }
+
+  resetCasino() {
+    let count = 0;
+    for (const user of Object.values(this.users)) {
+      user.balance = config.economy.startingBalance;
+      user.wins = 0;
+      user.losses = 0;
+      user.lastDaily = 0;
+      user.lastWork = 0;
+      count += 1;
+    }
+    this.saveUsers();
+    return count;
   }
 
   getTopUsers(limit = 10) {

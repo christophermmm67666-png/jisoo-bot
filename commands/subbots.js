@@ -4,8 +4,8 @@ import { subbotManager } from '../src/subbotManager.js';
 import { cardHeader, footer, formatUptime } from '../src/style.js';
 
 function checkSubbotAccess(isOwner, reply) {
-  if (!config.subbots.enabled) {
-    reply('Los sub-bots están desactivados en *config.js*.');
+  if (!store.areSubbotsEnabled() && !isOwner) {
+    reply('Los sub-bots están desactivados en este momento.');
     return false;
   }
   if (!config.subbots.allowAnyone && !isOwner) {
@@ -83,14 +83,14 @@ export default [
     async execute({ reply }) {
       const list = subbotManager.list();
       if (list.length === 0) {
-        return reply(`No hay sub-bots activos ahora mismo.\nLímite máximo: *${config.subbots.maxSubbots}*.`);
+        return reply(`No hay sub-bots activos ahora mismo.\nLímite máximo: *${store.getMaxSubbots()}*.`);
       }
       const lines = list.map((s, i) => {
         const up = s.connectedAt ? formatUptime(Date.now() - s.connectedAt) : 'conectando...';
         return `${i + 1}. *+${s.id}* — estado: *${s.status}* (${up})`;
       });
       return reply(
-        `${cardHeader(`SUB-BOTS (${list.length}/${config.subbots.maxSubbots})`)}\n\n` +
+        `${cardHeader(`SUB-BOTS (${list.length}/${store.getMaxSubbots()})`)}\n\n` +
           lines.join('\n') +
           `\n\n${footer(store.getInstagram())}`
       );

@@ -29,8 +29,8 @@ export default [
         cardHeader(store.getStyledName()),
         `▸ Usuario: *${pushName}*`,
         `▸ Saldo: *${formatNumber(user.balance)} ${config.economy.currencyName}* ${config.economy.currencyEmoji}`,
-        `▸ Prefijo: *${prefix}*  |  Modo: *${isSubbot ? `Sub-bot (${subbotId})` : 'Principal'}*`,
-        `▸ Sub-bots activos: *${subbotManager.countActive()}/${config.subbots.maxSubbots}*`,
+        `▸ Prefijo: *${prefix}*  |  Modo: *${isSubbot ? `Sub-bot (${subbotId})` : store.isSelfMode() ? 'Privado' : 'Principal'}*`,
+        `▸ Sub-bots activos: *${subbotManager.countActive()}/${store.getMaxSubbots()}*`,
         `▸ Activo hace: *${formatUptime(process.uptime() * 1000)}*`,
         divider()
       ].join('\n');
